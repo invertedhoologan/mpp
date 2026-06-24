@@ -10978,4 +10978,53 @@ export const services: ServiceDef[] = [
       },
     ],
   },
+  // ── sovereign-execution-engine ──────────────────────────────────────────
+  {
+    id: "sovereign-execution-engine",
+    name: "Sovereign Execution Engine",
+    url: "https://api.zuluworksai.com",
+    serviceUrl: "https://api.zuluworksai.com",
+    description:
+      "Headless operator for AI agents. 15 x402-paid execution primitives on Cloudflare Workers.",
+    categories: ["ai", "compute"],
+    integration: "third-party",
+    tags: [
+      "ai",
+      "infrastructure",
+      "execution",
+      "x402",
+      "cloudflare-workers",
+      "agents",
+    ],
+    status: "active",
+    docs: {
+      homepage: "https://api.zuluworksai.com",
+      llmsTxt: "https://api.zuluworksai.com/llms.txt",
+      apiReference: "https://api.zuluworksai.com/mcp",
+    },
+    provider: {
+      name: "ZuluWorks AI",
+      url: "https://api.zuluworksai.com",
+    },
+    realm: "api.zuluworksai.com",
+    intent: "charge",
+    payments: [
+      {
+        method: "base",
+        currency: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        decimals: 6,
+      },
+    ],
+    docsBase: "https://api.zuluworksai.com",
+    endpoints: [
+      {
+        route: "POST /execute",
+        desc: "Run an execution primitive. Price varies by primitive ($0.0005–$1.00 per call).",
+        dynamic: true,
+        amountHint: "USDC on Base, $0.0005–$1.00 per call",
+        unitType: "request",
+        docs: "https://api.zuluworksai.com/mcp",
+      },
+    ],
+  },
 ];
